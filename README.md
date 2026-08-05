@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/banner.jpg" alt="Md. Aktaruzzman Emon — Developer Portfolio Banner" width="100%" />
+</p>
+
 # 🚀 Md. Aktaruzzman Emon — Developer Portfolio
 
 ![React 19](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)
