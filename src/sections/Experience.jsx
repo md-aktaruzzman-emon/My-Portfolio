@@ -1,80 +1,72 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, BookOpen, Users } from 'lucide-react';
-import { experienceMock } from '../data/portfolioData';
+import { Briefcase, Bot, Database, Terminal, Users, Calendar } from 'lucide-react';
+import { experienceTimeline } from '../data/portfolioData';
 import SpotlightCard from '../components/SpotlightCard';
 
 export default function Experience() {
-  const getIcon = (role) => {
-    if (role.includes('Open Source')) return Terminal;
-    if (role.includes('Academic')) return BookOpen;
-    return Users;
-  };
-
   return (
     <section id="experience" className="relative py-24 border-t border-white/5 scroll-mt-16 bg-[#0c0c0f]/20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-left mb-16">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-primary">06. Experience / Background</h2>
+          <h2 className="text-xs font-mono uppercase tracking-widest text-primary">04. Technical &amp; Leadership Practice</h2>
           <h3 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white font-sans">
-            Technical Practice & Academic History
+            Experience &amp; Community Contributions
           </h3>
-          <p className="mt-4 text-xs sm:text-sm text-zinc-400 max-w-xl font-sans">
-            Focusing on active software practice, open source development, and collaborative coursework.
+          <p className="mt-2 text-xs sm:text-sm text-zinc-400 font-sans max-w-xl">
+            Hands-on technical leadership, independent AI research, academic database projects, and open-source contributions.
           </p>
         </div>
 
-        {/* List of Experience */}
+        {/* Timeline */}
         <div className="space-y-8">
-          {experienceMock.map((item, idx) => {
-            const Icon = getIcon(item.role);
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-              >
-                <SpotlightCard className="border border-white/5 bg-zinc-950/40 p-6 sm:p-8 rounded-xl">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    
-                    {/* Left Column: Role Title, Entity, Date */}
-                    <div className="lg:col-span-4 space-y-2">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15 shrink-0">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <h4 className="font-sans font-bold text-sm text-zinc-100 tracking-wide">
-                          {item.role}
-                        </h4>
-                      </div>
-                      <div className="font-mono text-[10px] text-primary uppercase tracking-widest pl-12">
-                        {item.entity}
-                      </div>
-                      <div className="font-mono text-[9px] text-zinc-500 pl-12">
-                        {item.period}
-                      </div>
+          {experienceTimeline.map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+            >
+              <SpotlightCard className="border border-white/10 bg-zinc-950/60 p-6 sm:p-8 rounded-2xl">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  
+                  {/* Left Column */}
+                  <div className="lg:col-span-4 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[9px] font-bold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full uppercase">
+                        {item.type}
+                      </span>
                     </div>
-
-                    {/* Right Column: Accomplishments/Points */}
-                    <div className="lg:col-span-8">
-                      <ul className="space-y-3.5 pl-4 lg:pl-0 border-l lg:border-l-0 border-white/5">
-                        {item.points.map((point, ptIdx) => (
-                          <li key={ptIdx} className="relative font-sans text-xs text-zinc-400 leading-relaxed list-disc marker:text-primary/40">
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
+                    <h4 className="font-sans font-bold text-base text-white tracking-wide">
+                      {item.role}
+                    </h4>
+                    <div className="font-mono text-xs text-primary font-semibold">
+                      {item.organization}
                     </div>
-
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-zinc-400 pt-1">
+                      <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+                      <span>{item.period}</span>
+                    </div>
                   </div>
-                </SpotlightCard>
-              </motion.div>
-            );
-          })}
+
+                  {/* Right Column: Points */}
+                  <div className="lg:col-span-8">
+                    <ul className="space-y-3 pl-4 lg:pl-0 border-l lg:border-l-0 border-white/10">
+                      {item.points.map((point, ptIdx) => (
+                        <li key={ptIdx} className="font-sans text-xs text-zinc-300 leading-relaxed list-disc marker:text-primary">
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                </div>
+              </SpotlightCard>
+            </motion.div>
+          ))}
         </div>
 
       </div>
