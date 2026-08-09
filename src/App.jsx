@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import Layout from './layout/Layout';
 import Navbar from './sections/Navbar';
 import Hero from './sections/Hero';
@@ -20,8 +21,10 @@ import ProjectModal from './components/ProjectModal';
 import ResumeModal from './components/ResumeModal';
 import Toast from './components/Toast';
 import BackToTop from './components/BackToTop';
+import LoadingScreen from './components/LoadingScreen';
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -42,6 +45,11 @@ export default function App() {
   };
 
   return (
+    <>
+      <AnimatePresence>
+        {isLoading && <LoadingScreen onFinished={() => setIsLoading(false)} />}
+      </AnimatePresence>
+      {isLoading ? null : (
     <Layout 
       currentTheme={currentTheme}
       isCommandOpen={isCommandOpen} 
@@ -113,5 +121,7 @@ export default function App() {
         onClose={() => setToastMessage(null)} 
       />
     </Layout>
+      )}
+    </>
   );
 }
