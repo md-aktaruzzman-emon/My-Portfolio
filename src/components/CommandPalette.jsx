@@ -1,188 +1,169 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Terminal, CornerDownLeft, FileText, Mail, Compass, Sparkles, Bot, GraduationCap, Award, Trophy, BookOpen } from 'lucide-react';
-import { GithubIcon as Github, LinkedinIcon as Linkedin } from './CustomIcons';
-import { personalInfo } from '../data/portfolioData';
+import { 
+  Search, X, ExternalLink, Terminal, Code2, 
+  FileText, Shield, Bot, GraduationCap, Award, Mail
+} from 'lucide-react';
+import { projects, personalInfo, skillsCategories, educationData, certificationsData } from '../data/portfolioData';
 
-export default function CommandPalette({ isOpen, onClose, onToast }) {
+export default function CommandPalette({ isOpen, onClose, onOpenCaseStudy, onOpenResume, onToast }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const inputRef = useRef(null);
-  const listRef = useRef(null);
 
-  const commands = [
-    { id: 'hero', title: 'Scroll to Top (Hero)', category: 'Navigation', icon: Compass, action: () => scrollToSection('hero') },
-    { id: 'about', title: 'Go to About Section', category: 'Navigation', icon: Compass, action: () => scrollToSection('about') },
-    { id: 'skills', title: 'Go to Skills Showcase', category: 'Navigation', icon: Compass, action: () => scrollToSection('skills') },
-    { id: 'ai-showcase', title: 'Go to AI Agent Showcase', category: 'Navigation', icon: Bot, action: () => scrollToSection('ai-showcase') },
-    { id: 'projects', title: 'Go to Projects Case Studies', category: 'Navigation', icon: Compass, action: () => scrollToSection('projects') },
-    { id: 'experience', title: 'Go to Experience & Practice', category: 'Navigation', icon: Compass, action: () => scrollToSection('experience') },
-    { id: 'education', title: 'Go to Education Timeline', category: 'Navigation', icon: GraduationCap, action: () => scrollToSection('education') },
-    { id: 'certifications', title: 'Go to Certifications', category: 'Navigation', icon: Award, action: () => scrollToSection('certifications') },
-    { id: 'achievements', title: 'Go to Achievements', category: 'Navigation', icon: Trophy, action: () => scrollToSection('achievements') },
-    { id: 'learning', title: 'Go to Current Learning & Research', category: 'Navigation', icon: BookOpen, action: () => scrollToSection('learning') },
-    { id: 'resume', title: 'Go to Resume Section', category: 'Navigation', icon: FileText, action: () => scrollToSection('resume') },
-    { id: 'contact', title: 'Go to Contact Section', category: 'Navigation', icon: Mail, action: () => scrollToSection('contact') },
-    { id: 'copy-email', title: 'Copy Email to Clipboard', category: 'Utility', icon: Mail, action: () => copyEmail() },
-    { id: 'github', title: 'Open GitHub Profile', category: 'External', icon: Github, action: () => window.open(personalInfo.github, '_blank') },
-    { id: 'linkedin', title: 'Open LinkedIn Profile', category: 'External', icon: Linkedin, action: () => window.open(personalInfo.linkedin, '_blank') }
+  // Command palette items list
+  const searchItems = [
+    // Navigation Anchors
+    { id: 'nav-about', title: 'About Me & Philosophy', category: 'Navigation', icon: Terminal, action: () => scrollToSection('about') },
+    { id: 'nav-skills', title: 'Skills & Technical Toolchain (8 Domains)', category: 'Navigation', icon: Code2, action: () => scrollToSection('skills') },
+    { id: 'nav-projects', title: 'GitHub Projects & Case Studies', category: 'Navigation', icon: Terminal, action: () => scrollToSection('projects') },
+    { id: 'nav-experience', title: 'Practice & Academic Experience', category: 'Navigation', icon: Terminal, action: () => scrollToSection('experience') },
+    { id: 'nav-education', title: 'Education & CS Degree Timeline', category: 'Navigation', icon: GraduationCap, action: () => scrollToSection('education') },
+    { id: 'nav-certifications', title: 'Certifications & Credentials', category: 'Navigation', icon: Award, action: () => scrollToSection('certifications') },
+    { id: 'nav-achievements', title: 'Honors & Milestones', category: 'Navigation', icon: Award, action: () => scrollToSection('achievements') },
+    { id: 'nav-learning', title: 'Active Research & Learning Roadmap', category: 'Navigation', icon: Bot, action: () => scrollToSection('learning') },
+    { id: 'nav-resume', title: 'Interactive Resume & CV', category: 'Navigation', icon: FileText, action: () => { onClose(); onOpenResume(); } },
+    { id: 'nav-contact', title: 'Contact Information', category: 'Navigation', icon: Mail, action: () => scrollToSection('contact') },
+
+    // Special Actions
+    { id: 'action-resume', title: 'View Developer Resume Modal', category: 'Actions', icon: FileText, action: () => { onClose(); onOpenResume(); } },
+    { id: 'action-email', title: 'Copy Email (mdaktaruzzman1156@gmail.com)', category: 'Actions', icon: Mail, action: () => { copyEmail(); onClose(); } },
+    { id: 'action-github', title: 'Open GitHub Profile (@md-aktaruzzman-emon)', category: 'Actions', icon: ExternalLink, action: () => window.open(personalInfo.github, '_blank') },
+    { id: 'action-linkedin', title: 'Open LinkedIn Profile', category: 'Actions', icon: ExternalLink, action: () => window.open(personalInfo.linkedin, '_blank') },
+
+    // Projects
+    ...projects.map(p => ({
+      id: `proj-${p.id}`,
+      title: `${p.title} (${p.repoName})`,
+      category: 'Projects',
+      icon: Terminal,
+      action: () => { onClose(); onOpenCaseStudy(p); }
+    }))
   ];
 
-  const filteredCommands = commands.filter(cmd => 
-    cmd.title.toLowerCase().includes(query.toLowerCase()) || 
-    cmd.category.toLowerCase().includes(query.toLowerCase())
-  );
-
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
     onClose();
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   const copyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
-    if (onToast) onToast('Email address copied to clipboard!');
-    onClose();
+    if (onToast) onToast("Email copied to clipboard!");
   };
 
-  useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isOpen]);
+  const filteredItems = searchItems.filter(item => 
+    item.title.toLowerCase().includes(query.toLowerCase()) ||
+    item.category.toLowerCase().includes(query.toLowerCase())
+  );
 
   useEffect(() => {
-    if (!isOpen) return;
+    setSelectedIndex(0);
+  }, [query]);
 
+  useEffect(() => {
     const handleKeyDown = (e) => {
+      if (!isOpen) return;
+
       if (e.key === 'Escape') {
-        e.preventDefault();
         onClose();
-      }
-
-      if (e.key === 'ArrowDown') {
+      } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSelectedIndex((prev) => (prev + 1) % (filteredCommands.length || 1));
-      }
-
-      if (e.key === 'ArrowUp') {
+        setSelectedIndex(prev => (prev + 1) % (filteredItems.length || 1));
+      } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setSelectedIndex((prev) => (prev - 1 + (filteredCommands.length || 1)) % (filteredCommands.length || 1));
-      }
-
-      if (e.key === 'Enter') {
+        setSelectedIndex(prev => (prev - 1 + filteredItems.length) % (filteredItems.length || 1));
+      } else if (e.key === 'Enter') {
         e.preventDefault();
-        if (filteredCommands[selectedIndex]) {
-          filteredCommands[selectedIndex].action();
+        if (filteredItems[selectedIndex]) {
+          filteredItems[selectedIndex].action();
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, selectedIndex, filteredCommands, onClose]);
+  }, [isOpen, selectedIndex, filteredItems, onClose]);
 
-  useEffect(() => {
-    if (listRef.current) {
-      const activeEl = listRef.current.children[selectedIndex];
-      if (activeEl) {
-        activeEl.scrollIntoView({ block: 'nearest' });
-      }
-    }
-  }, [selectedIndex]);
+  if (!isOpen) return null;
 
   return (
     <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] px-4 select-none">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-md"
-          />
+      <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 select-none">
+        {/* Backdrop */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+        />
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="relative w-full max-w-lg overflow-hidden rounded-xl border border-white/10 bg-zinc-950/95 shadow-2xl shadow-primary/10 backdrop-blur-xl"
-          >
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-              <Search className="h-4 w-4 text-zinc-400" />
-              <input
-                ref={inputRef}
-                type="text"
-                placeholder="Search sections, AI projects, skills, or actions..."
-                value={query}
-                onChange={(e) => { setQuery(e.target.value); setSelectedIndex(0); }}
-                className="w-full bg-transparent font-sans text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none"
-              />
-              <span className="rounded-md border border-white/10 bg-zinc-900 px-1.5 py-0.5 font-mono text-[9px] text-zinc-400 uppercase">
-                ESC
-              </span>
-            </div>
-
-            <div 
-              ref={listRef} 
-              className="max-h-[320px] overflow-y-auto p-2 no-scrollbar"
+        {/* Command Container */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: -10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: -10 }}
+          className="relative w-full max-w-xl overflow-hidden rounded-xl border border-white/10 bg-zinc-950/95 shadow-2xl backdrop-blur-xl z-10"
+        >
+          {/* Input Header */}
+          <div className="flex items-center border-b border-white/10 px-4 py-3">
+            <Search className="h-4 w-4 text-zinc-400 shrink-0 mr-3" />
+            <input
+              type="text"
+              autoFocus
+              placeholder="Search sections, projects, skills, or resume..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full bg-transparent font-sans text-xs text-zinc-100 placeholder-zinc-500 outline-none"
+            />
+            <button 
+              onClick={onClose}
+              className="rounded p-1 text-zinc-400 hover:text-white"
             >
-              {filteredCommands.length > 0 ? (
-                filteredCommands.map((cmd, index) => {
-                  const Icon = cmd.icon;
-                  const isSelected = index === selectedIndex;
-                  return (
-                    <div
-                      key={cmd.id}
-                      onClick={() => cmd.action()}
-                      onMouseEnter={() => setSelectedIndex(index)}
-                      className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 transition-colors duration-150 ${
-                        isSelected ? 'bg-white/10 text-primary' : 'text-zinc-400 hover:text-zinc-200'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon className={`h-4 w-4 ${isSelected ? 'text-primary' : 'text-zinc-500'}`} />
-                        <span className="font-sans text-xs font-medium tracking-wide">{cmd.title}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-500">
-                        <span className="text-[9px] uppercase tracking-wider">{cmd.category}</span>
-                        {isSelected && <CornerDownLeft className="h-3 w-3 text-primary" />}
-                      </div>
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="flex flex-col items-center justify-center py-8 text-center">
-                  <Terminal className="h-8 w-8 text-zinc-700 animate-pulse" />
-                  <p className="mt-2 font-mono text-[11px] text-zinc-500">No matching commands found.</p>
-                </div>
-              )}
-            </div>
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 bg-zinc-900/40 px-4 py-2 font-mono text-[9px] text-zinc-500">
-              <div className="flex items-center gap-1.5">
-                <span>Use</span>
-                <kbd className="rounded bg-zinc-900 border border-white/10 px-1">↑↓</kbd>
-                <span>to navigate</span>
+          {/* Results List */}
+          <div className="max-h-80 overflow-y-auto p-2 font-sans no-scrollbar">
+            {filteredItems.length > 0 ? (
+              filteredItems.map((item, index) => {
+                const Icon = item.icon;
+                const isSelected = index === selectedIndex;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={item.action}
+                    onMouseEnter={() => setSelectedIndex(index)}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+                      isSelected ? 'bg-primary/10 text-primary border border-primary/20' : 'text-zinc-300 hover:bg-zinc-900'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Icon className="h-4 w-4 shrink-0 text-zinc-400" />
+                      <span className="font-medium">{item.title}</span>
+                    </div>
+                    <span className="font-mono text-[9px] text-zinc-500 bg-zinc-900 px-2 py-0.5 rounded uppercase">
+                      {item.category}
+                    </span>
+                  </button>
+                );
+              })
+            ) : (
+              <div className="py-8 text-center text-xs text-zinc-500 font-mono">
+                No matching results found for "{query}".
               </div>
-              <div className="flex items-center gap-1.5">
-                <span>Press</span>
-                <kbd className="rounded bg-zinc-900 border border-white/10 px-1">Enter</kbd>
-                <span>to select</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      )}
+            )}
+          </div>
+
+          {/* Footer Shortcuts */}
+          <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 font-mono text-[9px] text-zinc-500 bg-zinc-950">
+            <span>Use &uarr; &darr; to navigate</span>
+            <span>&crarr; to select</span>
+            <span>ESC to close</span>
+          </div>
+        </motion.div>
+      </div>
     </AnimatePresence>
   );
 }

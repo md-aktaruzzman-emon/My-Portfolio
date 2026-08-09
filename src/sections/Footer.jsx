@@ -1,5 +1,5 @@
 import React from 'react';
-import { Terminal, ExternalLink } from 'lucide-react';
+import { Terminal } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer() {
@@ -20,10 +20,12 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* GitHub link & technical metadata */}
+        {/* GitHub & LinkedIn links & technical metadata */}
         <div className="font-mono text-[9px] text-zinc-500 space-y-1 md:text-right">
           <div>
             GitHub: <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-primary transition-colors">{personalInfo.githubUsername}</a>
+            <span className="mx-1.5 text-zinc-700">&bull;</span>
+            LinkedIn: <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-primary transition-colors">mdaktaruzzmanemon</a>
           </div>
           <div>Built with React 19 &amp; Tailwind CSS v4</div>
         </div>
