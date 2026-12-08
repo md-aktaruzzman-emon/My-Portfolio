@@ -1,330 +1,204 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FileText, ArrowRight, Mail, Cpu, Terminal,
-  Bot, Sparkles, User, MapPin, GraduationCap
-} from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FileText, ArrowRight, Mail, MapPin, GraduationCap, ArrowUpRight } from 'lucide-react';
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from '../components/CustomIcons';
 import { personalInfo } from '../data/portfolioData';
 import profilePhoto from '../assets/emon-profile.jpg';
 
 export default function Hero({ onToast, onOpenResume }) {
-  const [activeTab, setActiveTab] = useState('terminal'); // 'terminal' | 'portrait'
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.12, delayChildren: 0.1 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1, y: 0,
-      transition: { type: 'spring', stiffness: 100 }
-    }
-  };
-
-  const codeString = `// agent_orchestrator.py - Autonomous Tool Execution
-from langchain.agents import create_openai_tools_agent
-from mcp_client import ModelContextProtocolClient
-
-async function run_agentic_workflow(user_query: str):
-    mcp = ModelContextProtocolClient("localhost:8000")
-    tools = await mcp.discover_tools()
-    
-    # Initialize RAG vector store context
-    context = await vector_db.similarity_search(user_query, k=5)
-    
-    # Execute autonomous tool calling loop
-    response = await agent_executor.ainvoke({
-        "input": user_query,
-        "context": context,
-        "tools": tools
-    })
-    return response.output`;
-
   const copyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
-    if (onToast) onToast("Email copied to clipboard!");
+    if (onToast) onToast('Email address copied to clipboard.');
   };
 
-  const stats = [
-    { label: 'Year', value: '3rd' },
-    { label: 'Languages', value: '5+' },
-    { label: 'Semester', value: '1st' },
+  const scrollToProjects = (e) => {
+    e.preventDefault();
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const scrollToContact = (e) => {
+    e.preventDefault();
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const profileFacts = [
+    { label: 'Program', value: 'B.Sc. CSE (UAP)' },
+    { label: 'Standing', value: '3rd Yr · 1st Sem' },
+    { label: 'Location', value: 'Dhaka, BD' }
   ];
 
-  const tags = ['Systems', 'Security', 'DSA', 'Databases'];
+  const focusDomains = ['Systems C/C++', 'Relational SQL', 'RAG & MCP Agents', 'Defensive Security'];
 
   return (
     <section
       id="hero"
-      className="relative min-h-[95vh] flex items-center justify-center pt-24 pb-16 overflow-hidden"
+      className="relative min-h-[88vh] flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24"
     >
-      {/* Dynamic Background Glow */}
-      <div className="absolute top-[20%] left-[50%] -translate-x-1/2 w-[700px] h-[300px] bg-gradient-to-r from-primary/10 to-secondary/10 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-        {/* ── Left Column: Hero Content ───────────────────────────── */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* Left Column: Editorial Positioning */}
         <motion.div
-          className="lg:col-span-7 flex flex-col items-start text-left z-10"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+          className="lg:col-span-7 flex flex-col items-start text-left"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
         >
-          {/* Status Badge */}
-          <motion.div variants={itemVariants} className="flex items-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-mono text-[10px] text-primary font-semibold tracking-wide uppercase">
-              <Bot className="h-3.5 w-3.5 text-primary" />
-              <span>Software &amp; AI Engineer &bull; Systems &amp; Agents</span>
-            </div>
-          </motion.div>
+          <p className="font-mono text-xs sm:text-sm text-primary font-medium tracking-wide mb-4">
+            {personalInfo.name} · {personalInfo.university}
+          </p>
 
-          {/* Title */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.1] font-sans"
-          >
-            Engineering <span className="text-gradient">Intelligent Systems</span> &amp; AI Agents.
-          </motion.h1>
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-text-main leading-[1.1] font-sans">
+            Software, Systems &amp;{' '}
+            <span className="text-primary">AI Agent</span> Engineering.
+          </h1>
 
-          {/* Description */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 text-sm sm:text-base text-zinc-300 max-w-xl font-sans font-normal leading-relaxed"
-          >
-            Hi, I'm <strong className="text-white font-semibold">{personalInfo.name}</strong>, a {personalInfo.subTitle}. I construct high-performance software pipelines, build relational database systems, and develop autonomous AI agent workflows (RAG, MCP, and Tool Calling).
-          </motion.p>
+          <p className="mt-6 text-base sm:text-lg text-text-secondary max-w-xl font-sans leading-relaxed">
+            I am a Computer Science undergraduate building normalized relational database backends, memory-safe C/C++ utilities, and grounded AI agent workflows using Retrieval-Augmented Generation (RAG) and Model Context Protocol (MCP).
+          </p>
 
-          {/* CTAs */}
-          <motion.div variants={itemVariants} className="mt-8 flex flex-wrap gap-3 items-center">
+          {/* Primary & Secondary Actions */}
+          <div className="mt-8 flex flex-wrap gap-3 items-center">
             <a
               href="#projects"
-              onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="group flex items-center gap-2 rounded-lg bg-primary hover:bg-hover px-5 py-2.5 text-xs font-semibold text-zinc-950 transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-primary/30"
+              onClick={scrollToProjects}
+              className="inline-flex items-center gap-2 rounded-lg bg-primary hover:bg-hover px-5 py-3 text-sm font-semibold text-primary-fg transition-colors min-h-[44px]"
             >
-              <span>View Projects</span>
-              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+              <span>Inspect Case Studies</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <button
+              type="button"
               onClick={onOpenResume}
-              className="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 hover:bg-primary/20 px-5 py-2.5 text-xs font-semibold text-primary transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-surface hover:border-primary px-5 py-3 text-sm font-semibold text-text-main transition-colors min-h-[44px]"
             >
-              <FileText className="h-4 w-4" />
-              <span>Interactive Resume</span>
+              <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span>Interactive CV</span>
             </button>
 
             <a
               href="#contact"
-              onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="flex items-center gap-2 rounded-lg border border-white/10 bg-zinc-950/60 hover:bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-zinc-300 transition-colors cursor-pointer"
+              onClick={scrollToContact}
+              className="inline-flex items-center gap-2 rounded-lg border border-border-subtle bg-subtle hover:border-border-strong px-4 py-3 text-sm font-medium text-text-secondary hover:text-text-main transition-colors min-h-[44px]"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Contact</span>
             </a>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-2 pl-1 border-l border-white/10">
-              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-white/10 bg-zinc-950/60 hover:bg-zinc-900 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="GitHub Profile">
-                <Github className="h-4 w-4" />
-              </a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer"
-                className="p-2.5 rounded-lg border border-white/10 bg-zinc-950/60 hover:bg-zinc-900 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="LinkedIn Profile">
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <button onClick={copyEmail}
-                className="p-2.5 rounded-lg border border-white/10 bg-zinc-950/60 hover:bg-zinc-900 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="Copy Email">
-                <Mail className="h-4 w-4" />
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Domain Tags */}
-          <motion.div variants={itemVariants} className="mt-8 flex flex-wrap items-center gap-4 font-mono text-[10px] text-zinc-400 uppercase tracking-wider">
-            <span className="flex items-center gap-1.5"><Bot className="h-3.5 w-3.5 text-primary" /> AI Agents &amp; RAG</span>
-            <span className="flex items-center gap-1.5"><Cpu className="h-3.5 w-3.5 text-primary" /> Systems C/C++</span>
-            <span className="flex items-center gap-1.5"><Terminal className="h-3.5 w-3.5 text-primary" /> Linux &amp; SQL</span>
-          </motion.div>
-        </motion.div>
-
-        {/* ── Right Column: Tabbed Card (Terminal / Portrait) ────── */}
-        <motion.div
-          className="lg:col-span-5 w-full z-10"
-          initial={{ opacity: 0, scale: 0.95, x: 20 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ type: 'spring', stiffness: 80, delay: 0.2 }}
-        >
-          {/* Tab Switcher */}
-          <div className="flex justify-center mb-4">
-            <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950/80 p-1">
-              <button
-                onClick={() => setActiveTab('terminal')}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-mono font-semibold transition-all ${
-                  activeTab === 'terminal'
-                    ? 'bg-zinc-800 text-zinc-100'
-                    : 'text-zinc-500 hover:text-zinc-300'
-                }`}
-              >
-                <Terminal className="h-3 w-3" />
-                <span>&gt;_ Terminal</span>
-              </button>
-              <button
-                onClick={() => setActiveTab('portrait')}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-mono font-semibold transition-all ${
-                  activeTab === 'portrait'
-                    ? 'bg-primary text-zinc-950'
-                    : 'text-zinc-500 hover:text-zinc-300'
-                }`}
-              >
-                <User className="h-3 w-3" />
-                <span>Portrait</span>
-              </button>
-            </div>
           </div>
 
-          {/* Card Content (animated swap) */}
-          <AnimatePresence mode="wait">
+          {/* Direct Profile Links */}
+          <div className="mt-7 pt-6 border-t border-border-subtle w-full max-w-xl flex flex-wrap items-center gap-5 text-sm">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-primary transition-colors font-medium"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span>@{personalInfo.githubUsername}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            </a>
 
-            {/* ── Terminal Code Card ── */}
-            {activeTab === 'terminal' && (
-              <motion.div
-                key="terminal"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-xl border border-white/10 bg-zinc-950/90 shadow-2xl backdrop-blur-md overflow-hidden"
-              >
-                {/* Terminal Header */}
-                <div className="flex items-center justify-between border-b border-white/10 bg-zinc-950 px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
-                  </div>
-                  <span className="font-mono text-[10px] text-zinc-400">agentic_orchestrator.py</span>
-                  <div className="w-10" />
-                </div>
+            <a
+              href={personalInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-primary transition-colors font-medium"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            </a>
 
-                {/* Code */}
-                <div className="p-5 font-mono text-[11px] leading-relaxed text-zinc-300 overflow-x-auto select-none">
-                  <div className="mb-4 text-zinc-500 flex items-center justify-between border-b border-white/5 pb-2">
-                    <span>$ python agent_orchestrator.py --mcp</span>
-                    <span className="text-[10px] text-green-400 font-bold bg-green-400/10 px-2 py-0.5 rounded">ONLINE</span>
-                  </div>
-                  <div className="text-left font-mono">
-                    {codeString.split('\n').map((line, idx) => {
-                      const highlightLine = (l) => {
-                        if (l.startsWith('#') || l.startsWith('//')) return <span className="text-zinc-500">{l}</span>;
-                        if (l.startsWith('from') || l.startsWith('import')) return <span className="text-pink-400">{l}</span>;
-                        const keywords = ['async', 'function', 'return', 'await', 'def'];
-                        const regex = new RegExp(`\\b(${keywords.join('|')})\\b`, 'g');
-                        const parts = l.split(regex);
-                        return parts.map((part, i) =>
-                          keywords.includes(part)
-                            ? <span key={i} className="text-violet-400 font-semibold">{part}</span>
-                            : <span key={i}>{part}</span>
-                        );
-                      };
-                      return (
-                        <div key={idx} className="flex">
-                          <span className="flex-1">{highlightLine(line)}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-4 border-t border-white/10 pt-3">
-                    <div className="text-zinc-500">$ agent.query("Execute database audit")</div>
-                    <div className="text-primary flex items-center gap-1.5 mt-1 animate-pulse font-semibold">
-                      <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                      <span>[AGENTIC_MCP] Vector store tool invoked: 3 documents retrieved.</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {/* ── Portrait Profile Card ── */}
-            {activeTab === 'portrait' && (
-              <motion.div
-                key="portrait"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-2xl border border-primary/20 bg-zinc-950/90 shadow-2xl shadow-primary/10 backdrop-blur-md overflow-hidden p-6"
-              >
-                {/* Profile Photo */}
-                <div className="flex flex-col items-center text-center">
-                  <div className="relative mb-5">
-                    <div className="h-36 w-36 rounded-2xl border-2 border-primary/30 overflow-hidden shadow-lg shadow-primary/20">
-                      <img
-                        src={profilePhoto}
-                        alt="Md. Aktaruzzman Emon"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                    {/* Online status dot */}
-                    <span className="absolute bottom-2 right-2 h-4 w-4 rounded-full bg-green-500 border-2 border-zinc-950 shadow" />
-                  </div>
-
-                  {/* Name & Role */}
-                  <h2 className="font-sans font-extrabold text-xl text-white tracking-tight">
-                    Md. Aktaruzzman Emon
-                  </h2>
-                  <p className="font-mono text-xs text-primary mt-1">
-                    Computer Science &amp; Engineering Student
-                  </p>
-
-                  {/* University badge */}
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900 px-4 py-1.5 font-mono text-[11px] text-zinc-300">
-                    <GraduationCap className="h-3.5 w-3.5 text-primary" />
-                    <span>UAP &bull; CSE</span>
-                  </div>
-
-                  {/* Location */}
-                  <div className="mt-2 flex items-center gap-1.5 font-mono text-[10px] text-zinc-500">
-                    <MapPin className="h-3 w-3" />
-                    <span>Dhaka, Bangladesh</span>
-                  </div>
-
-                  {/* Stats Row */}
-                  <div className="mt-5 grid grid-cols-3 gap-3 w-full">
-                    {stats.map((s) => (
-                      <div key={s.label} className="rounded-xl border border-white/5 bg-zinc-900/60 p-3 text-center">
-                        <div className="font-sans font-bold text-lg text-white">{s.value}</div>
-                        <div className="font-mono text-[9px] text-zinc-500 uppercase mt-0.5">{s.label}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Specialization Tags */}
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {tags.map((tag) => (
-                      <span key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-mono text-[10px] text-primary">
-                        <Sparkles className="h-2.5 w-2.5" />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Availability */}
-                  <div className="mt-5 w-full rounded-xl border border-green-500/20 bg-green-500/5 py-2.5 font-mono text-[11px] text-green-400 flex items-center justify-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-                    Open for Internships &amp; Projects
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-          </AnimatePresence>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-primary transition-colors font-mono text-xs"
+              title="Copy email address"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{personalInfo.email}</span>
+            </button>
+          </div>
         </motion.div>
+
+        {/* Right Column: Authentic Engineer Identity Card (Single Focus Glow Accent per R-13) */}
+        <motion.aside
+          aria-label="Engineer profile summary"
+          className="lg:col-span-5 w-full"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
+          <div className="rounded-xl border border-border-strong bg-surface p-6 sm:p-7 shadow-[0_0_40px_-15px_var(--accent-soft)]">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-center sm:items-start lg:items-center gap-5 text-center sm:text-left lg:text-center">
+              {/* Hero Portrait (Eager load + explicit dimensions per R-40) */}
+              <div className="h-36 w-36 rounded-xl border-2 border-primary/40 overflow-hidden bg-subtle shrink-0">
+                <img
+                  src={profilePhoto}
+                  alt="Md. Aktaruzzman Emon portrait"
+                  width={144}
+                  height={144}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <h2 className="font-sans font-bold text-xl text-text-main tracking-tight">
+                  {personalInfo.name}
+                </h2>
+                <p className="font-mono text-xs text-primary font-medium">
+                  {personalInfo.title}
+                </p>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start lg:justify-center gap-3 pt-1 text-xs text-text-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <GraduationCap className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    <span>UAP · CSE</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    <span>{personalInfo.location}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Verified Academic Facts */}
+            <div className="mt-6 grid grid-cols-3 gap-2.5">
+              {profileFacts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="rounded-lg border border-border-subtle bg-subtle px-3 py-2.5 text-center"
+                >
+                  <div className="font-sans font-semibold text-xs sm:text-sm text-text-main">
+                    {fact.value}
+                  </div>
+                  <div className="font-mono text-[11px] text-text-muted mt-0.5">
+                    {fact.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Core Domains */}
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {focusDomains.map((domain) => (
+                <span
+                  key={domain}
+                  className="rounded-md border border-border-subtle bg-subtle px-2.5 py-1 font-mono text-xs text-text-secondary"
+                >
+                  {domain}
+                </span>
+              ))}
+            </div>
+
+            {/* Honest Internship Status (No pulsing dot) */}
+            <div className="mt-5 rounded-lg border border-border-subtle bg-subtle px-4 py-2.5 text-center font-mono text-xs text-status-ok font-medium">
+              {personalInfo.status}
+            </div>
+          </div>
+        </motion.aside>
       </div>
     </section>
   );

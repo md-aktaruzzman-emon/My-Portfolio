@@ -3,18 +3,14 @@ import { ArrowUp } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 /**
- * BackToTop button appears when scrolling down, offering a sleek way to scroll back to the top of the page.
+ * Floating back-to-top action shown after scrolling past the hero fold.
  */
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 450) {
-        setVisible(true);
-      } else {
-        setVisible(false);
-      }
+      setVisible(window.scrollY > 450);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -22,26 +18,24 @@ export default function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.button
-          initial={{ opacity: 0, y: 15, scale: 0.9 }}
+          type="button"
+          initial={{ opacity: 0, y: 12, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 15, scale: 0.9 }}
-          whileHover={{ y: -3 }}
+          exit={{ opacity: 0, y: 12, scale: 0.92 }}
+          whileHover={{ y: -2 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-zinc-950/80 text-zinc-300 backdrop-blur-md cursor-pointer transition-colors duration-300 hover:border-sky-400 hover:text-sky-400 hover:shadow-[0_0_16px_rgba(56,189,248,0.25)]"
+          className="no-print fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong bg-surface text-text-secondary shadow-lg transition-colors duration-200 hover:border-primary hover:text-primary"
           aria-label="Scroll back to top"
         >
-          <ArrowUp className="h-5 w-5" />
+          <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

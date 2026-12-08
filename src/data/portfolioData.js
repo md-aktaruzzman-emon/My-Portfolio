@@ -1,392 +1,265 @@
-// Source of Truth Portfolio Data for Md. Aktaruzzman Emon
-import { 
-  Terminal, Shield, Database, Cpu, Code2, 
-  GitBranch, Settings, Layers, Lock, Server, 
-  Brain, Bot, Sparkles, Network, Globe, Cloud, 
-  Award, GraduationCap, FileCheck, Activity
-} from 'lucide-react';
+import { Terminal, Shield, Database, Layers } from 'lucide-react';
 
 export const personalInfo = {
   name: "Md. Aktaruzzman Emon",
-  title: "Software & AI Engineer",
-  subTitle: "Computer Science Undergraduate | Systems & Agentic AI Specialist",
-  description: "Computer Science undergraduate bridging Systems Programming, AI Engineering, and AI Agent Development. I build performant C/C++ utilities, engineer relational database systems, and develop autonomous AI Agent & RAG workflows.",
+  shortName: "Emon",
+  title: "Software & AI Systems Engineer",
+  subTitle: "B.Sc. in Computer Science & Engineering, University of Asia Pacific (UAP)",
+  yearSemester: "3rd Year, 1st Semester",
+  university: "University of Asia Pacific (UAP)",
+  department: "Computer Science & Engineering",
+  description:
+    "Computer Science undergraduate at UAP focused on systems programming, relational database engineering, defensive security fundamentals, and practical AI agent workflows (RAG, MCP, and tool calling).",
   email: "mdaktaruzzman1156@gmail.com",
   github: "https://github.com/md-aktaruzzman-emon",
-  githubUsername: "@md-aktaruzzman-emon",
+  githubUsername: "md-aktaruzzman-emon",
   linkedin: "https://www.linkedin.com/in/mdaktaruzzmanemon/",
-  avatarUrl: "https://avatars.githubusercontent.com/u/208047257?v=4",
-  status: "Actively seeking Software Engineering & AI Development Internships",
-  location: "Bangladesh",
-  summary: "Enthusiastic Computer Science student passionate about software engineering, systems programming, and modern AI agent development. Focused on writing clean, scalable code and delivering practical technical solutions."
+  status: "Open to Software Engineering & AI Engineering Internships",
+  location: "Dhaka, Bangladesh",
+  summary:
+    "Computer Science undergraduate at the University of Asia Pacific (3rd Year, 1st Semester) building practical software across relational databases, C/C++ systems programming, and Python-based AI agent workflows."
 };
 
-// 8 Categorized Skill Matrices
-export const skillsCategories = [
+// 4 Structured Capability Domains (No arbitrary percentage bars)
+export const capabilityDomains = [
   {
-    title: "AI Agent Development",
-    icon: Bot,
-    description: "Building autonomous AI agents, tool invocation pipelines, and multi-agent coordination frameworks.",
-    skills: [
-      { name: "Agentic AI & Workflows", level: "Advanced", progress: 85, desc: "Autonomous task planning, loop execution, and agentic control flow." },
-      { name: "Model Context Protocol (MCP)", level: "Intermediate-Advanced", progress: 80, desc: "Standardized tool integration and server-client agent communication." },
-      { name: "RAG Systems", level: "Advanced", progress: 85, desc: "Retrieval-Augmented Generation, chunking, and semantic vector retrieval." },
-      { name: "Tool & Function Calling", level: "Advanced", progress: 90, desc: "Structured JSON schema tool calling for live API & database execution." },
-      { name: "LangChain & LangGraph", level: "Intermediate", progress: 75, desc: "Chain construction, stateful graph agents, and memory management." },
-      { name: "Prompt Engineering", level: "Advanced", progress: 90, desc: "System prompts, zero-shot/few-shot chain-of-thought engineering." }
+    title: "AI & Agentic Workflows",
+    icon: Layers,
+    summary: "Designing grounded LLM pipelines with structured tool execution and retrieval.",
+    items: [
+      { name: "RAG Architectures", tier: "Applied", detail: "Document chunking, vector embeddings (ChromaDB), and retrieval-grounded answering." },
+      { name: "Model Context Protocol (MCP)", tier: "Exploring", detail: "Standardized server-client schemas for exposing local tools and databases to models." },
+      { name: "Tool & Function Calling", tier: "Applied", detail: "Strict JSON schemas, argument validation, and bounded execution loops." },
+      { name: "LangChain & LangGraph", tier: "Applied", detail: "Stateful orchestration graphs, memory state, and deterministic fallback paths." },
+      { name: "PyTorch & Transformers", tier: "Foundation", detail: "Tensor operations, pretrained model inference, and embedding pipelines." }
     ]
   },
   {
-    title: "AI & Machine Learning",
-    icon: Brain,
-    description: "Exploring foundational ML models, transformer architectures, and vector embeddings.",
-    skills: [
-      { name: "PyTorch", level: "Intermediate", progress: 70, desc: "Tensor manipulations, neural network architecture, and model training." },
-      { name: "Hugging Face & Transformers", level: "Intermediate", progress: 75, desc: "Pipeline loading, open-source model inference, and fine-tuning." },
-      { name: "Vector Databases", level: "Intermediate-Advanced", progress: 80, desc: "Vector indexing with Pinecone, ChromaDB, and similarity search." },
-      { name: "LLM Integration", level: "Advanced", progress: 85, desc: "Interfacing with OpenAI, Anthropic, and local Ollama models." }
+    title: "Systems & Defensive Security",
+    icon: Shield,
+    summary: "Exploring POSIX internals, socket communication, and secure boundary checks.",
+    items: [
+      { name: "C & POSIX Linux API", tier: "Core", detail: "Memory allocation, pointers, process lifecycle, IPC, and pthread synchronization." },
+      { name: "C++ & STL", tier: "Core", detail: "Algorithmic problem solving, custom containers, templates, and CMake builds." },
+      { name: "TCP/IP Networking", tier: "Applied", detail: "Socket programming, packet headers, and client-server communication." },
+      { name: "Traffic & Code Auditing", tier: "Applied", detail: "Packet inspection with Wireshark, service mapping with Nmap, and bounds checks." }
     ]
   },
   {
-    title: "Programming Languages",
-    icon: Code2,
-    description: "Core syntax, data structure manipulation, and object-oriented architecture.",
-    skills: [
-      { name: "Python", level: "Advanced", progress: 90, desc: "AI scripting, socket programming, security tools, and automation." },
-      { name: "C", level: "Advanced", progress: 90, desc: "Low-level memory management, pointer manipulation, and system calls." },
-      { name: "C++", level: "Intermediate-Advanced", progress: 85, desc: "OOP, Standard Template Library (STL), templates, and CMake builds." },
-      { name: "Java", level: "Intermediate", progress: 75, desc: "Object-oriented software design, multithreading, and JDBC." },
-      { name: "JavaScript", level: "Intermediate-Advanced", progress: 80, desc: "Async/await execution, ES6+, DOM manipulation, and React APIs." },
-      { name: "SQL", level: "Intermediate-Advanced", progress: 80, desc: "Relational database queries, index optimization, constraints, and joins." }
-    ]
-  },
-  {
-    title: "Systems & Operating Systems",
-    icon: Cpu,
-    description: "Low-level POSIX environments, operating system schedulers, and networking.",
-    skills: [
-      { name: "Linux Systems", level: "Advanced", progress: 85, desc: "Shell scripting (Bash), POSIX API, systemd, process scheduling, IPC." },
-      { name: "Networking (TCP/IP)", level: "Intermediate", progress: 80, desc: "Socket programming, routing, network packet headers, and protocols." },
-      { name: "Database Systems", level: "Intermediate-Advanced", progress: 80, desc: "Relational database design, transactions, normalization, and ACID." }
-    ]
-  },
-  {
-    title: "Frontend Development",
-    icon: Globe,
-    description: "Modern, responsive, user-first web applications and design systems.",
-    skills: [
-      { name: "React 19", level: "Advanced", progress: 85, desc: "Component architecture, hooks, state management, and performance." },
-      { name: "Next.js", level: "Intermediate", progress: 75, desc: "Server components, routing, SSR, and API route handlers." },
-      { name: "Tailwind CSS v4", level: "Advanced", progress: 90, desc: "Modern CSS variables, responsive grids, and visual themes." },
-      { name: "Framer Motion", level: "Intermediate-Advanced", progress: 80, desc: "Micro-interactions, layout transitions, and scroll animations." }
-    ]
-  },
-  {
-    title: "Backend Development",
-    icon: Server,
-    description: "Server architecture, API endpoints, and database connectors.",
-    skills: [
-      { name: "Node.js", level: "Intermediate-Advanced", progress: 80, desc: "Event loop execution, server APIs, and backend controllers." },
-      { name: "Express.js", level: "Intermediate-Advanced", progress: 80, desc: "RESTful route routing, middleware pipelines, and error handling." },
-      { name: "FastAPI", level: "Intermediate", progress: 75, desc: "Python asynchronous web APIs, Pydantic typing, and Swagger docs." }
-    ]
-  },
-  {
-    title: "Databases & Storage",
+    title: "Full-Stack & Databases",
     icon: Database,
-    description: "Data modeling, schema design, and transactional queries.",
-    skills: [
-      { name: "MySQL", level: "Intermediate-Advanced", progress: 85, desc: "Relational schema modeling, foreign keys, views, and stored procedures." },
-      { name: "PostgreSQL", level: "Intermediate", progress: 75, desc: "Advanced SQL features, JSONB fields, and index optimization." },
-      { name: "MongoDB", level: "Intermediate", progress: 70, desc: "NoSQL document collections, aggregation pipelines, and schema modeling." }
+    summary: "Modeling normalized relational schemas and reliable application APIs.",
+    items: [
+      { name: "MySQL & PostgreSQL", tier: "Core", detail: "3NF normalization, foreign-key integrity, transactions, views, and index tuning." },
+      { name: "Node.js & Express", tier: "Applied", detail: "REST endpoints, request validation, and transactional DB controllers." },
+      { name: "React & Tailwind CSS", tier: "Applied", detail: "Component architecture, accessible keyboard UIs, and responsive design systems." },
+      { name: "FastAPI & MongoDB", tier: "Exploring", detail: "Async Python APIs with Pydantic validation and document modeling." }
     ]
   },
   {
-    title: "Cloud & Developer Tools",
-    icon: Settings,
-    skills: [
-      { name: "Git & GitHub", level: "Advanced", progress: 90, desc: "Branching workflows, rebasing, pull requests, and commit hygiene." },
-      { name: "Docker", level: "Intermediate", progress: 70, desc: "Containerization of applications, Dockerfiles, and multi-container setups." },
-      { name: "GitHub Actions", level: "Intermediate", progress: 75, desc: "CI/CD pipelines, automated testing, formatting, and builds." },
-      { name: "Vercel & Netlify", level: "Advanced", progress: 85, desc: "Automated continuous deployment and production hosting." },
-      { name: "VS Code & Linux CLI", level: "Advanced", progress: 95, desc: "Developer environment tuning, multi-target debugging, and terminal scripts." },
-      { name: "Wireshark & Nmap", level: "Advanced", progress: 85, desc: "Protocol decoding, active scanning, and security audits." }
+    title: "Languages & Tooling",
+    icon: Terminal,
+    summary: "Everyday programming languages, build automation, and version hygiene.",
+    items: [
+      { name: "Python", tier: "Core", detail: "AI tooling, automation scripts, FastAPI backends, and network utilities." },
+      { name: "Java & JavaScript", tier: "Applied", detail: "Object-oriented design in Java; ES6+ and async UI development in JS." },
+      { name: "SQL", tier: "Core", detail: "Complex joins, triggers, stored views, and ACID transaction safety." },
+      { name: "Git, Docker & CI", tier: "Applied", detail: "Clean branching history, containerization, and GitHub Actions checks." }
     ]
   }
 ];
 
-// Detailed Real Projects with Case Study Data
+// Projects grounded in real repository state and honest prototype status
 export const projects = [
   {
     id: 1,
+    featured: true,
     title: "Disaster Relief Resource Management System (DRRMS)",
     repoName: "Database-Project",
     category: "Full-Stack & DB",
-    tags: ["JavaScript", "SQL", "Database Systems", "Node.js", "Express", "MySQL"],
-    shortDescription: "A relational database system designed to manage, track, and allocate emergency supplies and inventory centers during disaster operations.",
+    tags: ["MySQL", "SQL", "Node.js", "Express", "JavaScript"],
+    shortDescription:
+      "A relational database application built to manage, track, and allocate emergency supplies and distribution hubs during disaster relief operations.",
     status: "Completed",
     github: "https://github.com/md-aktaruzzman-emon/Database-Project",
+    repoVerified: true,
     demo: null,
-    // Case Study Breakdown
-    problemSolved: "During natural disasters, relief organizations struggle to track inventory across multiple distribution centers, leading to resource deficits, duplicate dispatches, and delayed aid.",
-    architecture: "Built with a relational MySQL database schema enforcing strict 3NF normalization and ACID transactional guarantees, connected to a JavaScript/Node.js backend REST service.",
+    problemSolved:
+      "During disaster response, teams working across separate supply depots risk stock deficits, duplicate dispatches, and inconsistent inventory counts.",
+    architecture:
+      "3NF-normalized MySQL relational schema enforcing foreign-key constraints and ACID transactions, paired with a Node.js/Express REST layer.",
     features: [
-      "Relational schema for tracking emergency items, victim requirements, and distribution hubs",
-      "Transactional integrity rules ensuring resource dispatches never exceed inventory levels",
-      "Role-based access control separating central dispatchers from field operators",
-      "Optimized SQL queries, views, and index structures for real-time inventory reporting"
+      "Normalized schema linking relief hubs, supply categories, dispatch logs, and beneficiary requests",
+      "Transactional stock checks preventing dispatches when available inventory is insufficient",
+      "Role separation between central inventory coordinators and field dispatch operators",
+      "Indexed SQL views and reporting queries for rapid supply-gap lookups"
     ],
-    challenges: "Handling concurrent resource requests from multiple field teams simultaneously without causing race conditions or database deadlocks during inventory deduction.",
-    learnings: "Mastered SQL transaction isolation levels, two-phase locking concepts, database index optimization, and REST API controller patterns.",
-    futureImprovements: "Integrating geospatial mapping (GIS) to calculate optimal delivery routes between distribution hubs and disaster sites."
+    challenges:
+      "Preventing race conditions and negative inventory counts when concurrent dispatch requests target the same depot.",
+    learnings:
+      "Applied SQL transaction isolation levels, composite indexing, and clean API validation.",
+    futureImprovements:
+      "Adding geospatial routing between regional distribution depots and affected zones."
   },
   {
     id: 2,
-    title: "Autonomous AI Agent & RAG Orchestrator",
-    repoName: "AI-Agent-Showcase",
-    category: "AI & Agents",
-    tags: ["Python", "LangChain", "RAG", "MCP", "Vector DB", "FastAPI"],
-    shortDescription: "An intelligent multi-agent system utilizing Retrieval-Augmented Generation (RAG) and tool calling to answer queries over complex documentation.",
-    status: "Active Development",
-    github: "https://github.com/md-aktaruzzman-emon",
-    demo: null,
-    // Case Study Breakdown
-    problemSolved: "Static LLMs struggle with domain-specific knowledge and real-time data retrieval, often generating confident hallucinations when asked technical questions.",
-    architecture: "Employs an agentic loop pattern leveraging Model Context Protocol (MCP) servers, vector database semantic retrieval (ChromaDB), and structured JSON tool calling.",
-    features: [
-      "Multi-step reasoning agent capable of invoking live web searches and local database tools",
-      "Vector embeddings and RAG pipeline for context-aware technical document querying",
-      "Model Context Protocol (MCP) integration for standardized agent-tool interaction",
-      "Built-in conversation memory management and token consumption guardrails"
-    ],
-    challenges: "Preventing infinite agent execution loops when tool output returns ambiguous data, and optimizing vector chunk size for accurate retrieval context.",
-    learnings: "Gained deep insights into agentic decision-making, vector similarity metrics (Cosine/Dot product), system prompt structuring, and asynchronous Python API handlers.",
-    futureImprovements: "Implementing LangGraph state machines for persistent multi-agent collaboration across long-running tasks."
-  },
-  {
-    id: 3,
+    featured: false,
     title: "Data Structures & Algorithms Journey",
     repoName: "-DSA-Journey",
     category: "Systems & Cyber",
-    tags: ["C++", "Data Structures", "Algorithms", "STL", "CMake"],
-    shortDescription: "A C++ codebase documenting my learning and problem-solving journey across core algorithms, featuring clean implementations of dynamic programming and graph structures.",
+    tags: ["C++", "STL", "Algorithms", "Data Structures"],
+    shortDescription:
+      "An ongoing C++ repository documenting clean implementations of graphs, trees, dynamic programming, and greedy problem solutions.",
     status: "Ongoing",
     github: "https://github.com/md-aktaruzzman-emon/-DSA-Journey",
+    repoVerified: true,
     demo: null,
-    // Case Study Breakdown
-    problemSolved: "Mastering complex algorithmic problem-solving demands clean, memory-efficient implementations of fundamental data models rather than relying on abstract libraries.",
-    architecture: "Organized C++ repository featuring modular, well-documented solutions categorized by topic (Trees, Graphs, Dynamic Programming, Heaps, and Sorting).",
+    problemSolved:
+      "Understanding algorithmic trade-offs requires writing structures from scratch and measuring time/space complexity across edge cases.",
+    architecture:
+      "Topic-organized C++ modules covering graph traversal, shortest paths, segment trees, disjoint set union (DSU), and DP.",
     features: [
-      "Optimized implementations of Dijkstra, Kruskal, Disjoint Set Union (DSU), and Segment Trees",
-      "Dynamic programming solutions for knapsack, LCS, and shortest path benchmarks",
-      "Leverages C++ Standard Template Library (STL) containers for minimal space overhead",
-      "Built with CMake cross-platform compile configurations"
+      "Implementations of Dijkstra, Kruskal MST, Disjoint Set Union, and tree traversals",
+      "Dynamic programming solutions for knapsack, LCS, and state-transition benchmarks",
+      "Memory-conscious usage of STL vectors, priority queues, and adjacency lists"
     ],
-    challenges: "Avoiding stack overflow during deep recursive graph traversals and optimizing pointer indirection for cache-friendly memory access.",
-    learnings: "Deepened mastery of algorithmic time/space complexity analysis (Big-O), pointer safety, and low-level C++ efficiency.",
-    futureImprovements: "Adding lock-free concurrent data structures for multi-threaded access tests."
+    challenges:
+      "Avoiding recursion stack overflow on deep graph inputs and minimizing unnecessary copies.",
+    learnings:
+      "Strengthened Big-O reasoning, iterative traversal fallbacks, and clean C++ debugging.",
+    futureImprovements:
+      "Adding automated benchmark test cases per problem module."
+  },
+  {
+    id: 3,
+    featured: false,
+    title: "RAG & MCP Agent Workflow Prototype",
+    repoName: "Local Prototype",
+    category: "AI & Agents",
+    tags: ["Python", "RAG", "MCP", "ChromaDB", "Tool Calling"],
+    shortDescription:
+      "Experimental Python agent workflow combining ChromaDB semantic retrieval and MCP tool schemas to ground model responses in local technical docs.",
+    status: "In Progress",
+    github: "https://github.com/md-aktaruzzman-emon",
+    repoVerified: false,
+    demo: null,
+    problemSolved:
+      "General LLMs hallucinate project-specific answers when they lack direct access to local documentation or deterministic tools.",
+    architecture:
+      "Python orchestrator connecting vector similarity retrieval with bounded tool-calling steps and strict output schemas.",
+    features: [
+      "Chunked technical document retrieval via ChromaDB vector indexing",
+      "Model Context Protocol (MCP) tool definitions with explicit parameter schemas",
+      "Step caps and validation guards to prevent runaway tool loops"
+    ],
+    challenges:
+      "Tuning chunk overlap so code snippets and headings remain intact during retrieval.",
+    learnings:
+      "Practical trade-offs between embedding retrieval quality, latency, and prompt context budgets.",
+    futureImprovements:
+      "Publishing clean public repository with reproducible FastAPI demo endpoints."
   },
   {
     id: 4,
-    title: "Systems Programming & Defensive Security Practice",
-    repoName: "Systems-Security-Practice",
+    featured: false,
+    title: "Systems & Defensive Security Lab",
+    repoName: "Local Lab",
     category: "Systems & Cyber",
-    tags: ["C", "C++", "Linux POSIX", "Networking", "Wireshark", "Nmap"],
-    shortDescription: "Low-level system programs and network scripts focused on exploring Linux POSIX APIs, socket communication, memory safety audits, and traffic analysis.",
+    tags: ["C", "Linux POSIX", "Sockets", "Wireshark", "Nmap"],
+    shortDescription:
+      "Hands-on Linux C utilities and packet-analysis exercises exploring POSIX threads, TCP/UDP sockets, bounds checking, and traffic inspection.",
     status: "In Progress",
     github: "https://github.com/md-aktaruzzman-emon",
+    repoVerified: false,
     demo: null,
-    // Case Study Breakdown
-    problemSolved: "High-level software often hides system vulnerabilities like buffer overflows, resource leaks, and unencrypted socket streams that compromise system security.",
-    architecture: "Linux user-space utilities utilizing POSIX APIs (fork, pthread, socket, select) alongside network packet capture tools.",
+    problemSolved:
+      "High-level abstractions obscure how processes communicate, synchronize memory, and expose buffer or socket vulnerabilities.",
+    architecture:
+      "User-space C programs built around POSIX fork, pthread mutexes, and Berkeley sockets paired with Wireshark/Nmap inspection.",
     features: [
-      "Multi-threaded TCP/UDP socket server & client communication channels",
-      "POSIX process management, inter-process communication (IPC), and thread synchronization",
-      "Defensive code auditing checking array bounds to prevent buffer overflow vulnerabilities",
-      "Network packet inspection using Wireshark and active service discovery using Nmap"
+      "Multi-client TCP/UDP socket echo and messaging exercises",
+      "Thread synchronization patterns using pthread mutexes and cleanup handlers",
+      "Defensive input-length checks and packet capture traffic audits"
     ],
-    challenges: "Ensuring proper mutex locking across concurrent socket worker threads to prevent data races and socket descriptor leaks.",
-    learnings: "Acquired hands-on knowledge of POSIX system calls, TCP handshake packet structures, and defensive secure coding techniques.",
-    futureImprovements: "Developing eBPF kernel hooks for kernel-level packet filtering."
+    challenges:
+      "Eliminating descriptor leaks and lock ordering deadlocks under concurrent clients.",
+    learnings:
+      "Deeper intuition for TCP handshakes, memory bounds, and Linux process isolation.",
+    futureImprovements:
+      "Packaging lab exercises with reproducible Makefiles and sanitizer flags (-fsanitize=address)."
   }
 ];
 
-// Education History
 export const educationData = [
   {
-    institution: "Computer Science Undergraduate Program",
-    degree: "Bachelor of Science in Computer Science & Engineering",
-    period: "2023 - Present (Expected Graduation: 2026/2027)",
-    location: "Bangladesh",
-    description: "Focusing on Software Engineering, Systems Programming, Database Systems, Computer Networks, and AI Development.",
-    coursework: ["Data Structures & Algorithms", "Object-Oriented Programming (Java/C++)", "Database Management Systems (SQL)", "Operating Systems & Linux", "Computer Networks", "Software Engineering Principles"]
+    institution: "University of Asia Pacific (UAP)",
+    degree: "B.Sc. in Computer Science & Engineering",
+    period: "3rd Year, 1st Semester (Expected 2026/2027)",
+    location: "Dhaka, Bangladesh",
+    description:
+      "Undergraduate coursework covering algorithms, relational database systems, operating systems, computer networks, and software engineering.",
+    coursework: [
+      "Data Structures & Algorithms",
+      "Database Management Systems",
+      "Object-Oriented Programming (Java/C++)",
+      "Operating Systems & Linux",
+      "Computer Networks",
+      "Software Engineering"
+    ]
   },
   {
     institution: "Higher Secondary Certificate (HSC)",
     degree: "Science Stream",
     period: "Completed",
     location: "Bangladesh",
-    description: "Graduated with strong foundations in Higher Mathematics, Physics, Chemistry, and Information Technology.",
-    coursework: ["Higher Mathematics", "Physics", "Chemistry", "Information & Communication Technology"]
+    description:
+      "Secondary foundation in Higher Mathematics, Physics, Chemistry, and Information & Communication Technology.",
+    coursework: ["Higher Mathematics", "Physics", "Chemistry", "ICT"]
   }
 ];
 
-// Technical Certifications & Credentials
-export const certificationsData = [
+export const experienceData = [
   {
-    title: "Relational Database Design & SQL Optimization",
-    issuer: "Academic & Online Certification",
-    date: "2024",
-    skills: ["SQL", "Database Normalization", "Index Design", "Transactions"],
-    credentialUrl: "#"
-  },
-  {
-    title: "Systems Programming & Linux Kernel Fundamentals",
-    issuer: "Self-Directed & Practice Audit",
-    date: "2024",
-    skills: ["C", "POSIX API", "Linux OS", "Memory Management"],
-    credentialUrl: "#"
-  },
-  {
-    title: "AI Engineering & LLM Application Foundations",
-    issuer: "Developer Specialization",
-    date: "2025",
-    skills: ["Python", "RAG Systems", "LangChain", "Prompt Engineering"],
-    credentialUrl: "#"
-  }
-];
-
-// Achievements & Milestones
-export const achievementsData = [
-  {
-    title: "GitHub Open Source & Repo Milestones",
-    category: "Open Source",
-    description: "Engineered and published public repositories including the DRRMS Database Project and DSA Journey in C++.",
-    icon: GitBranch
-  },
-  {
-    title: "200+ Algorithmic Problems Solved",
-    category: "Competitive Programming",
-    description: "Practiced and mastered fundamental data structures (Trees, Graphs, DP) in C++ across competitive coding platforms.",
-    icon: Activity
-  },
-  {
-    title: "Defensive Security CTF & Packet Analysis",
-    category: "Cybersecurity",
-    description: "Participated in network packet auditing and vulnerability scanner practice using Wireshark and Nmap.",
-    icon: Shield
-  },
-  {
-    title: "Academic Project Recognition",
-    category: "Academic",
-    description: "Designed and implemented the Disaster Relief Resource Management System (DRRMS) as part of core CS coursework.",
-    icon: Award
-  }
-];
-
-// Currently Learning Topics with Progress
-export const currentlyLearning = [
-  {
-    topic: "Agentic AI & Multi-Agent Workflows (LangGraph, MCP)",
-    category: "AI Engineering",
-    progress: 85,
-    description: "Building stateful multi-agent systems, loop execution controllers, and standardized tool connectors."
-  },
-  {
-    topic: "RAG Systems & Vector Database Indexing",
-    category: "AI & Data",
-    progress: 80,
-    description: "Optimizing document chunking strategies, vector embeddings (ChromaDB), and hybrid semantic search."
-  },
-  {
-    topic: "System Design & Distributed Scalability",
-    category: "Software Engineering",
-    progress: 75,
-    description: "Studying load balancing, caching strategies (Redis), data replication, and microservice architectures."
-  },
-  {
-    topic: "PyTorch & Open Source LLM Fine-Tuning",
-    category: "Machine Learning",
-    progress: 70,
-    description: "Exploring tensor computations, parameter-efficient fine-tuning (LoRA), and local model inference."
-  }
-];
-
-export const learningJourney = [
-  {
-    period: "Ongoing",
-    title: "AI Agent Development & RAG Architectures",
-    focus: "Building multi-agent task flows, Model Context Protocol (MCP) servers, vector databases, and LLM tool calling pipelines."
-  },
-  {
-    period: "Ongoing",
-    title: "Systems Programming & Linux POSIX API",
-    focus: "Process control, POSIX threads (pthread), mutexes, condition variables, network programming, and Unix domain sockets."
-  },
-  {
-    period: "Ongoing",
-    title: "Database Internals & Advanced SQL",
-    focus: "Relational schema design, SQL query optimization, transactions (ACID properties), index structures, and resource management."
-  },
-  {
-    period: "Academic",
-    title: "Algorithms & Java OOP",
-    focus: "Data structure implementation (heaps, trees, graphs), algorithmic optimization, object-oriented design patterns, and encapsulation."
-  }
-];
-
-export const workflowSteps = [
-  {
-    title: "Defense in Depth & Security Modeling",
-    description: "Analyzing attack vectors at the design phase. Limiting process privileges, validating inputs strictly, and verifying bounds before memory allocations.",
-    icon: Lock
-  },
-  {
-    title: "Low-level & Algorithmic Optimization",
-    description: "Measuring memory footprint, profiling dynamic allocations, avoiding pointer memory leaks, and optimizing loop structures.",
-    icon: Terminal
-  },
-  {
-    title: "Structured Version Control",
-    description: "Following semantic versioning, granular commits, detailed PR writeups, and running code linting checks locally using pre-commit git hooks.",
-    icon: GitBranch
-  },
-  {
-    title: "Automated Build & CI Verification",
-    description: "Utilizing CMake for C/C++ targets, Maven/npm for web targets, and deploying GitHub Actions pipelines to compile and run tests on push.",
-    icon: Server
-  }
-];
-
-export const experienceMock = [
-  {
-    role: "Open Source Contributor & AI / Systems Developer",
-    entity: "Independent Practice (@md-aktaruzzman-emon)",
-    period: "2024 - Present",
-    points: [
-      "Engineered database systems, DSA problem solvers, and AI agent prototypes applying CS theory.",
-      "Audited C++ and SQL codebases for security boundaries and structural efficiency.",
-      "Maintained structured repositories on GitHub following clean commit and documentation standards."
-    ]
-  },
-  {
-    role: "Academic Projects & CS Laboratory Work",
-    entity: "Computer Science Undergraduate Curriculum",
+    role: "Undergraduate Systems & Database Developer",
+    entity: "University of Asia Pacific (UAP) Coursework & Labs",
     period: "2023 - Present",
     points: [
-      "Designed and developed the Disaster Relief Resource Management System (DRRMS) database project.",
-      "Engineered relational database models, writing complex SQL queries, views, triggers, and indices.",
-      "Studied assembly languages, operating system schedulers, and basic network protocols."
+      "Designed and implemented the Disaster Relief Resource Management System (DRRMS) relational database project in MySQL and Node.js.",
+      "Built C and C++ laboratory implementations for data structures, memory management, and socket communication.",
+      "Practiced SQL normalization, transaction safety, and query indexing under academic constraints."
     ]
   },
   {
-    role: "Technical Communities & Security CTFs",
-    entity: "Developer Forums & Defensive Cyber Practice",
+    role: "Independent AI Agent & Open Source Builder",
+    entity: "GitHub (@md-aktaruzzman-emon)",
     period: "2024 - Present",
     points: [
-      "Engaged in defensive cybersecurity challenges focusing on packet capture analysis (Wireshark) and active scanning (Nmap).",
-      "Contributed to developer discussions regarding C/C++ memory allocation and database normalization.",
-      "Maintained a continuous learning log documenting Linux configurations and networking protocols."
+      "Maintain public repositories including Database-Project and -DSA-Journey with clean commit history and documentation.",
+      "Prototype RAG pipelines, MCP tool servers, and bounded function-calling workflows in Python.",
+      "Study defensive security habits using Wireshark packet inspection, Nmap discovery, and C bounds auditing."
     ]
+  }
+];
+
+export const engineeringFocus = [
+  {
+    area: "Agentic AI & RAG Systems",
+    status: "Active Focus",
+    detail: "Building tool-calling loops with MCP schemas, hybrid vector retrieval, and clear guardrails against hallucinations."
+  },
+  {
+    area: "Systems Programming & POSIX",
+    status: "Core Study",
+    detail: "Writing memory-safe C/C++ utilities, exploring thread synchronization, and inspecting TCP/IP packet behavior."
+  },
+  {
+    area: "Relational Database Internals",
+    status: "Applied",
+    detail: "Designing 3NF schemas, composite indexes, and deadlock-aware transactional SQL queries."
+  },
+  {
+    area: "Full-Stack Web Engineering",
+    status: "Applied",
+    detail: "Shipping accessible React + Tailwind interfaces paired with clean REST APIs."
   }
 ];

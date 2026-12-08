@@ -3,22 +3,17 @@ import { AnimatePresence } from 'framer-motion';
 import Layout from './layout/Layout';
 import Navbar from './sections/Navbar';
 import Hero from './sections/Hero';
-import About from './sections/About';
-import Skills from './sections/Skills';
 import Projects from './sections/Projects';
+import Skills from './sections/Skills';
+import About from './sections/About';
 import GithubStats from './sections/GithubStats';
-import Experience from './sections/Experience';
-import Education from './sections/Education';
-import Certifications from './sections/Certifications';
-import Achievements from './sections/Achievements';
-import LearningJourney from './sections/LearningJourney';
 import ResumeSection from './sections/ResumeSection';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
 import CommandPalette from './components/CommandPalette';
 import ProjectModal from './components/ProjectModal';
-import ResumeModal from './components/ResumeModal';
+import ResumeModal, { PrintableCVBody } from './components/ResumeModal';
 import Toast from './components/Toast';
 import BackToTop from './components/BackToTop';
 import LoadingScreen from './components/LoadingScreen';
@@ -30,7 +25,7 @@ export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
   const [currentTheme, setCurrentTheme] = useState(() => {
-    return localStorage.getItem('emon_portfolio_theme') || 'default';
+    return localStorage.getItem('emon_portfolio_theme') || 'dark';
   });
 
   const showToast = (msg) => {
@@ -38,10 +33,14 @@ export default function App() {
   };
 
   const handleToggleTheme = () => {
-    const nextTheme = currentTheme === 'default' ? 'terminal' : 'default';
+    const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
     setCurrentTheme(nextTheme);
     localStorage.setItem('emon_portfolio_theme', nextTheme);
-    showToast(`Theme switched to ${nextTheme === 'default' ? 'Developer Sky/Violet' : 'Cyber Security Emerald'}`);
+    showToast(`Switched to ${nextTheme === 'light' ? 'Light Editorial' : 'Dark Precision'} mode.`);
+  };
+
+  const handlePrintResume = () => {
+    window.print();
   };
 
   return (
@@ -49,78 +48,68 @@ export default function App() {
       <AnimatePresence>
         {isLoading && <LoadingScreen onFinished={() => setIsLoading(false)} />}
       </AnimatePresence>
-      {isLoading ? null : (
-    <Layout 
-      currentTheme={currentTheme}
-      isCommandOpen={isCommandOpen} 
-      setIsCommandOpen={setIsCommandOpen}
-    >
-      {/* Sticky Navigation */}
-      <Navbar 
-        onOpenCommand={() => setIsCommandOpen(true)}
-        currentTheme={currentTheme}
-        onToggleTheme={handleToggleTheme}
-        onOpenResume={() => setIsResumeOpen(true)}
-      />
 
-      {/* Main Content Flow */}
-      <main className="relative z-10 space-y-0">
-        <Hero 
-          onToast={showToast} 
-          onOpenResume={() => setIsResumeOpen(true)} 
-        />
-        <About />
-        <Skills />
-        <Projects 
-          onOpenCaseStudy={(project) => setSelectedProject(project)} 
-        />
-        <GithubStats />
-        <Experience />
-        <Education />
-        <Certifications />
-        <Achievements />
-        <LearningJourney />
-        <ResumeSection 
-          onOpenResume={() => setIsResumeOpen(true)} 
-          onToast={showToast} 
-        />
-        <Contact onToast={showToast} />
-      </main>
+      {!isLoading && (
+        <Layout
+          currentTheme={currentTheme}
+          setIsCommandOpen={setIsCommandOpen}
+        >
+          <Navbar
+            onOpenCommand={() => setIsCommandOpen(true)}
+            currentTheme={currentTheme}
+            onToggleTheme={handleToggleTheme}
+            onOpenResume={() => setIsResumeOpen(true)}
+          />
 
-      {/* Footer */}
-      <Footer />
+          <main className="no-print relative z-10">
+            <Hero
+              onToast={showToast}
+              onOpenResume={() => setIsResumeOpen(true)}
+            />
+            <Projects onOpenCaseStudy={(project) => setSelectedProject(project)} />
+            <Skills />
+            <About />
+            <GithubStats />
+            <ResumeSection
+              onOpenResume={() => setIsResumeOpen(true)}
+              onPrintResume={handlePrintResume}
+            />
+            <Contact onToast={showToast} />
+          </main>
 
-      {/* Back to top floating shortcut */}
-      <BackToTop />
+          {/* Dedicated A4 Print-Only Sheet so PDF export works from anywhere */}
+          <div className="hidden print:block print-only-sheet p-6">
+            <PrintableCVBody />
+          </div>
 
-      {/* Command Search Palette Overlay */}
-      <CommandPalette
-        isOpen={isCommandOpen}
-        onClose={() => setIsCommandOpen(false)}
-        onOpenCaseStudy={(project) => setSelectedProject(project)}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onToast={showToast}
-      />
+          <Footer />
+          <BackToTop />
 
-      {/* Project Case Study Full Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+          <CommandPalette
+            isOpen={isCommandOpen}
+            onClose={() => setIsCommandOpen(false)}
+            onOpenCaseStudy={(project) => setSelectedProject(project)}
+            onOpenResume={() => setIsResumeOpen(true)}
+            onToast={showToast}
+          />
 
-      {/* In-Browser Resume Viewer Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-        onToast={showToast}
-      />
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
 
-      {/* Toast Notification Alert */}
-      <Toast 
-        message={toastMessage} 
-        onClose={() => setToastMessage(null)} 
-      />
-    </Layout>
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+            onToast={showToast}
+            onPrint={handlePrintResume}
+          />
+
+          <Toast
+            message={toastMessage}
+            onClose={() => setToastMessage(null)}
+          />
+        </Layout>
       )}
     </>
   );

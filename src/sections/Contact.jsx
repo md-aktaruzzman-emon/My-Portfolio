@@ -1,210 +1,215 @@
 import React, { useState } from 'react';
-import { Mail, Copy, Send, MessageSquare, Terminal, ExternalLink } from 'lucide-react';
+import { Mail, Copy, Send, ExternalLink, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from '../components/CustomIcons';
 import { personalInfo } from '../data/portfolioData';
-import SpotlightCard from '../components/SpotlightCard';
 
 export default function Contact({ onToast }) {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [isSending, setIsSending] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [composedUrl, setComposedUrl] = useState('');
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
-    if (onToast) {
-      onToast("Email address copied to clipboard!");
-    }
+    if (onToast) onToast('Email address copied to clipboard.');
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) {
-      if (onToast) onToast("Please fill out all fields.");
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
+
+    if (!name || !email || !message) {
+      setFormError('Please enter your name, email address, and message.');
       return;
     }
-    
-    setIsSending(true);
-    
-    // Simulate API request
-    setTimeout(() => {
-      setIsSending(false);
-      if (onToast) {
-        onToast("Signal packet sent! I will respond shortly.");
-      }
-      setFormState({ name: '', email: '', message: '' });
-    }, 1200);
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormError('Please enter a valid email address.');
+      return;
+    }
+
+    setFormError('');
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+    const mailtoUrl = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setComposedUrl(mailtoUrl);
+
+    window.location.href = mailtoUrl;
+    if (onToast) onToast('Opened your email client with your drafted message.');
+  };
+
+  const handleCopyDraft = () => {
+    const draft = `To: ${personalInfo.email}\nFrom: ${formState.name} (${formState.email})\n\n${formState.message}`;
+    navigator.clipboard.writeText(draft);
+    if (onToast) onToast('Message draft copied to clipboard.');
   };
 
   return (
-    <section id="contact" className="relative py-24 border-t border-white/5 scroll-mt-16 bg-[#0c0c0f]/20">
+    <section id="contact" className="no-print relative py-20 sm:py-24 border-t border-border-subtle scroll-mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Title */}
-        <div className="text-left mb-16">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-primary">08. Network / Connect</h2>
-          <h3 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white font-sans">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
+            06. Contact
+          </p>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-text-main font-sans">
             Get In Touch
-          </h3>
-          <p className="mt-4 text-xs sm:text-sm text-zinc-400 max-w-xl font-sans">
-            Interested in discussing software engineering, systems projects, database architectures, or internship opportunities? Reach out directly.
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-text-muted leading-relaxed">
+            Reach out regarding software engineering internships, systems projects, or technical collaborations.
           </p>
         </div>
 
-        {/* Content grid split: Info card vs form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          
-          {/* Info Card column */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <SpotlightCard className="flex flex-col h-full justify-between bg-zinc-950/40 border border-white/5 p-8 rounded-xl">
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/15 mb-6">
-                  <Terminal className="h-5 w-5" />
-                </div>
-                
-                <h4 className="font-sans font-bold text-base text-zinc-100 tracking-wide mb-4">
-                  Direct Contact & Channels
-                </h4>
-                
-                <p className="font-sans text-xs text-zinc-400 leading-relaxed mb-8">
-                  Connect with me through my real profiles and repositories below:
-                </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Direct Channels */}
+          <div className="lg:col-span-5 rounded-xl border border-border-subtle bg-surface p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-5">
+              <h3 className="font-sans font-bold text-lg text-text-main">
+                Direct Channels
+              </h3>
 
-                {/* Contact List */}
-                <div className="space-y-4 font-mono text-xs">
-                  {/* Email */}
-                  <div className="flex items-center justify-between rounded-lg border border-white/5 bg-zinc-900/60 p-3.5">
-                    <div className="flex items-center gap-3 overflow-hidden">
-                      <Mail className="h-4 w-4 text-zinc-500 shrink-0" />
-                      <a 
-                        href={`mailto:${personalInfo.email}`} 
-                        className="text-zinc-200 hover:text-primary transition-colors truncate"
-                      >
-                        {personalInfo.email}
-                      </a>
-                    </div>
-                    <button
-                      onClick={handleCopyEmail}
-                      className="p-1.5 text-zinc-400 hover:text-primary rounded hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
-                      title="Copy email to clipboard"
+              <div className="space-y-3 text-sm">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle bg-subtle p-3.5">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Mail className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="font-mono text-xs sm:text-sm text-text-main hover:text-primary transition-colors truncate"
                     >
-                      <Copy className="h-3.5 w-3.5" />
-                    </button>
+                      {personalInfo.email}
+                    </a>
                   </div>
-
-                  {/* GitHub Profile Link */}
-                  <a
-                    href={personalInfo.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-white/5 bg-zinc-900/60 p-3.5 text-zinc-300 hover:text-primary hover:border-primary/20 transition-all"
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="flex h-9 w-9 items-center justify-center rounded-md text-text-secondary hover:text-primary hover:bg-surface transition-colors shrink-0"
+                    aria-label="Copy email address"
+                    title="Copy email address"
                   >
-                    <div className="flex items-center gap-3">
-                      <Github className="h-4 w-4 text-zinc-400" />
-                      <span>{personalInfo.githubUsername}</span>
-                    </div>
-                    <ExternalLink className="h-3.5 w-3.5 opacity-60" />
-                  </a>
-
-                  {/* LinkedIn Profile Link */}
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-white/5 bg-zinc-900/60 p-3.5 text-zinc-300 hover:text-primary hover:border-primary/20 transition-all"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Linkedin className="h-4 w-4 text-zinc-400" />
-                      <span>Connect on LinkedIn</span>
-                    </div>
-                    <ExternalLink className="h-3.5 w-3.5 opacity-60" />
-                  </a>
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </div>
-              </div>
 
-              {/* Status Footer */}
-              <div className="mt-8 pt-6 border-t border-white/5 font-mono text-[10px] text-zinc-500 flex items-center justify-between">
-                <span>Location: {personalInfo.location}</span>
-                <span className="text-green-400 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
-                  Available for Internships
-                </span>
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-lg border border-border-subtle bg-subtle hover:border-primary p-3.5 text-text-main transition-colors min-h-[48px]"
+                >
+                  <span className="inline-flex items-center gap-3 font-mono text-xs sm:text-sm">
+                    <Github className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>@{personalInfo.githubUsername}</span>
+                  </span>
+                  <ExternalLink className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-lg border border-border-subtle bg-subtle hover:border-primary p-3.5 text-text-main transition-colors min-h-[48px]"
+                >
+                  <span className="inline-flex items-center gap-3 font-mono text-xs sm:text-sm">
+                    <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>LinkedIn Profile</span>
+                  </span>
+                  <ExternalLink className="h-4 w-4 text-text-muted" aria-hidden="true" />
+                </a>
               </div>
-            </SpotlightCard>
+            </div>
+
+            <div className="pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-text-muted">
+              <span>{personalInfo.location}</span>
+              <span className="text-status-ok font-medium">Available for Internships</span>
+            </div>
           </div>
 
-          {/* Form column */}
-          <div className="lg:col-span-7">
-            <SpotlightCard className="bg-zinc-950/40 border border-white/5 p-8 rounded-xl">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                
-                {/* Form header */}
-                <div className="flex items-center gap-2 mb-2">
-                  <MessageSquare className="h-4 w-4 text-primary" />
-                  <span className="font-mono text-xs text-zinc-300 font-semibold uppercase">Send a message</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {/* Name field */}
-                  <div className="space-y-2">
-                    <label className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">Your Name</label>
-                    <input
-                      type="text"
-                      placeholder="Name"
-                      value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full rounded-lg border border-white/5 bg-zinc-900/60 px-4 py-3 font-sans text-xs text-zinc-100 placeholder-zinc-600 outline-none focus:border-primary/50 transition-colors"
-                    />
-                  </div>
-
-                  {/* Return Address field */}
-                  <div className="space-y-2">
-                    <label className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">Your Email</label>
-                    <input
-                      type="email"
-                      placeholder="address@example.com"
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full rounded-lg border border-white/5 bg-zinc-900/60 px-4 py-3 font-sans text-xs text-zinc-100 placeholder-zinc-600 outline-none focus:border-primary/50 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Message field */}
+          {/* Real Email Composer Form */}
+          <div className="lg:col-span-7 rounded-xl border border-border-subtle bg-surface p-6 sm:p-8">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider block">Message</label>
-                  <textarea
-                    rows="5"
-                    placeholder="Write your message here..."
-                    value={formState.message}
-                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full rounded-lg border border-white/5 bg-zinc-900/60 px-4 py-3 font-sans text-xs text-zinc-100 placeholder-zinc-600 outline-none focus:border-primary/50 transition-colors resize-none"
+                  <label htmlFor="contact-name" className="font-mono text-xs text-text-secondary uppercase tracking-wider block">
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    placeholder="Your Name"
+                    value={formState.name}
+                    onChange={(e) => {
+                      setFormState({ ...formState, name: e.target.value });
+                      if (formError) setFormError('');
+                    }}
+                    className="w-full rounded-lg border border-border-strong bg-subtle px-3.5 py-2.5 text-sm text-text-main placeholder:text-text-muted outline-none focus:border-primary min-h-[44px]"
                   />
                 </div>
 
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  disabled={isSending}
-                  className="group flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-hover disabled:bg-zinc-800 disabled:text-zinc-600 px-6 py-3 text-xs font-semibold text-zinc-950 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed hover:shadow-lg hover:shadow-primary/20"
-                >
-                  {isSending ? (
-                    <>
-                      <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-zinc-950 border-t-transparent" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-3.5 w-3.5" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
+                <div className="space-y-2">
+                  <label htmlFor="contact-email" className="font-mono text-xs text-text-secondary uppercase tracking-wider block">
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    placeholder="email@example.com"
+                    value={formState.email}
+                    onChange={(e) => {
+                      setFormState({ ...formState, email: e.target.value });
+                      if (formError) setFormError('');
+                    }}
+                    className="w-full rounded-lg border border-border-strong bg-subtle px-3.5 py-2.5 text-sm text-text-main placeholder:text-text-muted outline-none focus:border-primary min-h-[44px]"
+                  />
+                </div>
+              </div>
 
-              </form>
-            </SpotlightCard>
+              <div className="space-y-2">
+                <label htmlFor="contact-message" className="font-mono text-xs text-text-secondary uppercase tracking-wider block">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  placeholder="Write your message here..."
+                  value={formState.message}
+                  onChange={(e) => {
+                    setFormState({ ...formState, message: e.target.value });
+                    if (formError) setFormError('');
+                  }}
+                  className="w-full rounded-lg border border-border-strong bg-subtle px-3.5 py-2.5 text-sm text-text-main placeholder:text-text-muted outline-none focus:border-primary resize-y"
+                />
+              </div>
+
+              {formError && (
+                <div role="alert" className="flex items-center gap-2 rounded-lg border border-status-warn bg-subtle px-3.5 py-2.5 text-xs sm:text-sm text-status-warn">
+                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{formError}</span>
+                </div>
+              )}
+
+              {composedUrl && !formError && (
+                <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-status-ok bg-subtle px-3.5 py-2.5 text-xs sm:text-sm text-status-ok">
+                  <span className="inline-flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Email draft prepared. If your mail app did not open, copy the draft or click below.</span>
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <a href={composedUrl} className="underline font-semibold">Open Mail App</a>
+                    <button type="button" onClick={handleCopyDraft} className="underline font-semibold">Copy Draft</button>
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-hover px-6 py-3 text-sm font-semibold text-primary-fg transition-colors min-h-[44px]"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>Compose Email</span>
+              </button>
+            </form>
           </div>
-
         </div>
-
       </div>
     </section>
   );

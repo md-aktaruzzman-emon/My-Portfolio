@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, CheckCircle2, GitBranch, Search, Eye } from 'lucide-react';
+import { ExternalLink, CheckCircle2, GitBranch, Search, Eye, RotateCcw } from 'lucide-react';
 import { GithubIcon as Github } from '../components/CustomIcons';
 import { projects } from '../data/portfolioData';
 import SpotlightCard from '../components/SpotlightCard';
@@ -9,57 +9,79 @@ export default function Projects({ onOpenCaseStudy }) {
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = ['All', 'AI & Agents', 'Systems & Cyber', 'Full-Stack & DB'];
+  const categories = ['All', 'Full-Stack & DB', 'Systems & Cyber', 'AI & Agents'];
 
-  const filteredProjects = projects.filter(p => {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredProjects = projects.filter((p) => {
     const matchesCategory = filter === 'All' || p.category === filter;
-    const matchesSearch = searchQuery === '' || 
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+    const summaryText = (p.shortDescription || p.description || '').toLowerCase();
+    const matchesSearch =
+      normalizedQuery === '' ||
+      p.title.toLowerCase().includes(normalizedQuery) ||
+      p.repoName.toLowerCase().includes(normalizedQuery) ||
+      summaryText.includes(normalizedQuery) ||
+      p.tags.some((t) => t.toLowerCase().includes(normalizedQuery));
     return matchesCategory && matchesSearch;
   });
 
+  const showFlagshipLayout = filter === 'All' && normalizedQuery === '';
+  const flagship = showFlagshipLayout ? filteredProjects.find((p) => p.featured) : null;
+  const secondaryProjects = flagship
+    ? filteredProjects.filter((p) => p.id !== flagship.id)
+    : filteredProjects;
+
+  const getStatusClass = (status) => {
+    if (status === 'Completed') return 'text-status-ok border-border-strong bg-subtle';
+    return 'text-status-warn border-border-strong bg-subtle';
+  };
+
   return (
-    <section id="projects" className="relative py-24 border-t border-white/5 scroll-mt-16">
+    <section id="projects" className="relative py-20 sm:py-24 border-t border-border-subtle scroll-mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header, Search, and Category Filters */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
-          <div className="text-left">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-primary">03. Project Case Studies</h2>
-            <h3 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white font-sans">
-              Featured GitHub &amp; Engineering Projects
-            </h3>
-            <p className="mt-2 text-xs text-zinc-400 font-sans max-w-lg">
-              Click any project to open the full technical case study (problem solved, architecture, and challenges).
+        {/* Section Header + Single-Row Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
+              01. Selected Work
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-text-main font-sans">
+              Engineering Case Studies &amp; Repositories
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-text-muted max-w-2xl">
+              Production coursework, systems exercises, and AI prototypes. Select any card to inspect the architecture breakdown.
             </p>
           </div>
 
-          {/* Filtering & Search Bar */}
-          <div className="flex flex-col sm:flex-row gap-3 self-start md:self-auto w-full md:w-auto">
-            {/* Search Input */}
+          <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
             <div className="relative flex items-center">
-              <Search className="absolute left-3 h-3.5 w-3.5 text-zinc-500" />
+              <label htmlFor="project-search" className="sr-only">
+                Search projects or technologies
+              </label>
+              <Search className="absolute left-3 h-4 w-4 text-text-muted pointer-events-none" aria-hidden="true" />
               <input
-                type="text"
-                placeholder="Search projects or tags..."
+                id="project-search"
+                type="search"
+                placeholder="Filter by name or stack..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-56 rounded-lg border border-white/10 bg-zinc-950/80 pl-9 pr-4 py-1.5 font-sans text-xs text-zinc-100 placeholder-zinc-500 outline-none focus:border-primary/50 transition-colors"
+                className="w-full sm:w-56 rounded-lg border border-border-strong bg-surface pl-9 pr-3 py-2 text-sm text-text-main placeholder:text-text-muted outline-none focus:border-primary min-h-[44px]"
               />
             </div>
 
-            {/* Filter Pills */}
-            <div className="flex flex-wrap gap-1.5 bg-zinc-950/60 p-1 rounded-lg border border-white/5 select-none">
+            <div
+              role="group"
+              aria-label="Filter projects by category"
+              className="flex flex-nowrap overflow-x-auto no-scrollbar gap-1 bg-surface p-1 rounded-lg border border-border-subtle"
+            >
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setFilter(cat)}
-                  className={`px-3 py-1 rounded-md text-[11px] font-semibold tracking-wide cursor-pointer transition-all duration-200 ${
+                  className={`px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap transition-colors min-h-[36px] ${
                     filter === cat
-                      ? 'bg-primary text-zinc-950 shadow-md shadow-primary/25'
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? 'bg-primary text-primary-fg'
+                      : 'text-text-muted hover:text-text-main'
                   }`}
                 >
                   {cat}
@@ -69,110 +91,181 @@ export default function Projects({ onOpenCaseStudy }) {
           </div>
         </div>
 
-        {/* Projects Grid Container */}
-        <motion.div 
+        {/* Flagship Spotlight Card (Breaks card uniformity per R-14) */}
+        {flagship && (
+          <SpotlightCard className="mb-8 p-6 sm:p-8 border-border-strong">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="font-mono text-xs font-semibold text-primary bg-primary-soft px-2.5 py-1 rounded-md">
+                    Flagship Project
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary bg-subtle border border-border-subtle px-2.5 py-1 rounded-md">
+                    <GitBranch className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    {flagship.repoName}
+                  </span>
+                  <span className={`font-mono text-xs px-2.5 py-1 rounded-md border ${getStatusClass(flagship.status)}`}>
+                    {flagship.status}
+                  </span>
+                </div>
+
+                <h3 className="font-sans font-extrabold text-2xl sm:text-3xl text-text-main tracking-tight">
+                  {flagship.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+                  {flagship.shortDescription}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {flagship.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-xs text-text-secondary bg-subtle border border-border-subtle px-2.5 py-1 rounded-md"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => onOpenCaseStudy(flagship)}
+                    className="inline-flex items-center gap-2 rounded-lg bg-primary hover:bg-hover px-4 py-2.5 text-sm font-semibold text-primary-fg transition-colors min-h-[44px]"
+                  >
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                    <span>Read Case Study</span>
+                  </button>
+
+                  <a
+                    href={flagship.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-subtle hover:border-primary px-4 py-2.5 text-sm font-medium text-text-main transition-colors min-h-[44px]"
+                  >
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                    <span>View Repository</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-xl border border-border-subtle bg-subtle p-5 space-y-4">
+                <div>
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                    Architecture Summary
+                  </h4>
+                  <p className="text-sm text-text-secondary leading-relaxed">
+                    {flagship.architecture}
+                  </p>
+                </div>
+
+                <div className="border-t border-border-subtle pt-4">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-text-muted font-semibold mb-2.5">
+                    Key Highlights
+                  </h4>
+                  <ul className="space-y-2">
+                    {flagship.features.slice(0, 3).map((feature, idx) => (
+                      <li key={idx} className="flex gap-2.5 items-start text-xs sm:text-sm text-text-secondary">
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </SpotlightCard>
+        )}
+
+        {/* Supporting Projects Grid */}
+        <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          className={`grid grid-cols-1 ${secondaryProjects.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'} gap-6`}
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {secondaryProjects.map((project) => (
               <motion.div
                 layout
                 key={project.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: 0.25 }}
               >
-                <SpotlightCard className="flex flex-col h-full justify-between p-6 sm:p-8">
+                <SpotlightCard className="flex flex-col h-full justify-between p-6">
                   <div>
-                    {/* Project Header (Category and Status) */}
-                    <div className="flex items-center justify-between gap-4 mb-4">
-                      <div className="flex items-center gap-2">
-                        <GitBranch className="h-3.5 w-3.5 text-primary" />
-                        <span className="font-mono text-[10px] font-bold text-primary bg-primary/5 border border-primary/10 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                          {project.repoName}
-                        </span>
-                      </div>
-                      <span className={`font-mono text-[9px] px-2.5 py-0.5 rounded-full font-semibold ${
-                        project.status === 'Completed'
-                          ? 'text-green-400 bg-green-400/5 border border-green-400/10'
-                          : 'text-yellow-400 bg-yellow-400/5 border border-yellow-400/10'
-                      }`}>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
+                        <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{project.repoName}</span>
+                      </span>
+                      <span className={`font-mono text-xs px-2.5 py-0.5 rounded-md border ${getStatusClass(project.status)}`}>
                         {project.status}
                       </span>
                     </div>
 
-                    {/* Title */}
-                    <h4 className="font-sans font-extrabold text-xl text-zinc-100 tracking-tight mb-3">
+                    <h3 className="font-sans font-bold text-lg text-text-main tracking-tight mb-2.5">
                       {project.title}
-                    </h4>
+                    </h3>
 
-                    {/* Description */}
-                    <p className="font-sans text-xs text-zinc-300 leading-relaxed mb-6">
-                      {project.shortDescription || project.description}
+                    <p className="font-sans text-sm text-text-secondary leading-relaxed mb-5">
+                      {project.shortDescription}
                     </p>
 
-                    {/* Core Features List */}
                     <ul className="space-y-2 mb-6">
-                      {project.features.slice(0, 3).map((feature, idx) => (
-                        <li key={idx} className="flex gap-2.5 items-start text-[11px] text-zinc-400 font-sans">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-                          <span className="leading-normal">{feature}</span>
+                      {project.features.slice(0, 2).map((feature, idx) => (
+                        <li key={idx} className="flex gap-2 items-start text-xs text-text-muted leading-relaxed">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
                   <div>
-                    {/* Technology Stack tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-6">
+                    <div className="flex flex-wrap gap-1.5 mb-5">
                       {project.tags.map((tag) => (
-                        <span 
+                        <span
                           key={tag}
-                          className="font-mono text-[9px] text-zinc-300 bg-zinc-900 border border-white/10 px-2 py-0.5 rounded"
+                          className="font-mono text-xs text-text-secondary bg-subtle border border-border-subtle px-2 py-0.5 rounded-md"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    {/* Action Bar: Case Study trigger & Code Link */}
-                    <div className="flex items-center justify-between border-t border-white/5 pt-4">
-                      {/* Case Study Trigger Button */}
+                    <div className="flex items-center justify-between border-t border-border-subtle pt-4 gap-3">
                       <button
+                        type="button"
                         onClick={() => onOpenCaseStudy(project)}
-                        className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary hover:underline min-h-[36px]"
                       >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>Case Study Deep-Dive</span>
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Case Study</span>
                       </button>
 
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3">
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-zinc-400 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-text-secondary hover:text-text-main transition-colors"
                         >
-                          <Github className="h-4 w-4" />
-                          <span>Code</span>
+                          <Github className="h-4 w-4" aria-hidden="true" />
+                          <span>{project.repoVerified ? 'Repo' : 'GitHub Profile'}</span>
                         </a>
 
-                        {project.demo ? (
+                        {project.demo && (
                           <a
                             href={project.demo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-primary hover:underline transition-colors"
+                            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Demo</span>
                           </a>
-                        ) : (
-                          <span className="font-mono text-[9px] text-zinc-600">
-                            Demo: N/A
-                          </span>
                         )}
                       </div>
                     </div>
@@ -183,12 +276,25 @@ export default function Projects({ onOpenCaseStudy }) {
           </AnimatePresence>
         </motion.div>
 
+        {/* Honest Empty State (R-27) */}
         {filteredProjects.length === 0 && (
-          <div className="py-12 text-center text-zinc-500 font-mono text-xs">
-            No matching projects found for "{searchQuery}".
+          <div className="mt-6 rounded-xl border border-border-subtle bg-surface p-8 text-center space-y-3">
+            <p className="text-sm text-text-secondary">
+              No projects matched <span className="font-mono text-text-main">"{searchQuery}"</span> in {filter}.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setFilter('All');
+                setSearchQuery('');
+              }}
+              className="inline-flex items-center gap-2 rounded-lg border border-border-strong bg-subtle px-4 py-2 text-xs font-semibold text-text-main hover:border-primary"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reset filters</span>
+            </button>
           </div>
         )}
-
       </div>
     </section>
   );

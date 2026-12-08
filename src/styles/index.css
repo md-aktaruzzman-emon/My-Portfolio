@@ -1,166 +1,175 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #09090b;
-  --color-surface: #111827;
-  --color-card-bg: #111115;
-  --color-card-border: rgba(255, 255, 255, 0.06);
-  --color-primary: var(--primary-color, #38bdf8);
-  --color-secondary: var(--secondary-color, #8b5cf6);
-  --color-hover: var(--hover-color, #60a5fa);
-  --color-text-main: #f8fafc;
-  --color-text-muted: #94a3b8;
-  --color-border-main: rgba(255, 255, 255, 0.08);
+  --color-background: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--accent);
+  --color-primary-fg: var(--accent-fg);
+  --color-hover: var(--accent-hover);
+  --color-primary-soft: var(--accent-soft);
+  --color-text-main: var(--text-main);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-status-ok: var(--status-ok);
+  --color-status-warn: var(--status-warn);
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Fira Code", monospace;
-  
-  --animate-grid-fade: grid-fade 8s ease-in-out infinite alternate;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Custom Keyframes */
-@keyframes grid-fade {
-  0% {
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 0.25;
-  }
-  100% {
-    opacity: 0.15;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes glow {
-  from {
-    text-shadow: 0 0 10px rgba(56, 189, 248, 0.2), 0 0 20px rgba(56, 189, 248, 0.2);
-  }
-  to {
-    text-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 30px rgba(139, 92, 246, 0.4);
-  }
-}
-
-/* Base theme values */
+/* Precision Dark Mode (Default): 2 core neutrals + 1 deliberate cyan accent */
 :root {
-  --primary-color: #38bdf8;      /* Sky-400 */
-  --secondary-color: #8b5cf6;    /* Violet-500 */
-  --hover-color: #60a5fa;        /* Blue-400 */
-  
-  --spotlight-color: rgba(56, 189, 248, 0.12);
-  --glow-color-1: rgba(56, 189, 248, 0.1);
-  --glow-color-2: rgba(139, 92, 246, 0.08);
-  --text-gradient-start: #38bdf8;
-  --text-gradient-mid: #8b5cf6;
-  --text-gradient-end: #ec4899;
+  --bg-page: #0B0D11;
+  --bg-surface: #13161D;
+  --bg-subtle: #1A1E28;
+  --border-subtle: #242936;
+  --border-strong: #363E52;
+
+  --text-main: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #38BDF8;
+  --accent-fg: #090D14;
+  --accent-hover: #7DD3FC;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+
+  --status-ok: #34D399;
+  --status-warn: #FBBF24;
+  --nav-bg: rgba(11, 13, 17, 0.88);
+  --spotlight-color: rgba(56, 189, 248, 0.08);
+  color-scheme: dark;
 }
 
-/* Cyber Security Terminal Green Theme */
-.theme-terminal {
-  --primary-color: #10b981;      /* Emerald-500 */
-  --secondary-color: #059669;    /* Emerald-600 */
-  --hover-color: #34d399;        /* Emerald-400 */
-  
-  --spotlight-color: rgba(16, 185, 129, 0.12);
-  --glow-color-1: rgba(16, 185, 129, 0.1);
-  --glow-color-2: rgba(4, 120, 87, 0.08);
-  --text-gradient-start: #10b981;
-  --text-gradient-mid: #059669;
-  --text-gradient-end: #047857;
+/* Editorial Light Mode: Full WCAG AA contrast parity */
+.theme-light {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-main: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --accent: #0369A1;
+  --accent-fg: #FFFFFF;
+  --accent-hover: #0284C7;
+  --accent-soft: rgba(3, 105, 161, 0.10);
+
+  --status-ok: #047857;
+  --status-warn: #B45309;
+  --nav-bg: rgba(248, 250, 252, 0.90);
+  --spotlight-color: rgba(3, 105, 161, 0.06);
+  color-scheme: light;
 }
 
-/* Custom Scrollbar Styles */
+/* Base layer accessibility and typography */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Single allowed glass surface (sticky navigation bar) */
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Reduced motion compliance (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print-to-PDF Resume Stylesheet */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: var(--bg-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--border-strong);
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-/* Base Styles */
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-background);
-  color: var(--color-text-main);
-  overflow-x: hidden;
-}
-
-/* Custom Utility Classes */
-.glass {
-  background: rgba(17, 17, 21, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.glass-nav {
-  background: rgba(9, 9, 11, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.glass-card {
-  background: rgba(17, 17, 21, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, var(--text-gradient-start) 0%, var(--text-gradient-mid) 50%, var(--text-gradient-end) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.bg-gradient-mesh {
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0, transparent 50%),
-    radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.08) 0, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.05) 0, transparent 50%);
-}
-
-.glow-point {
-  filter: blur(80px);
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Code Editor Simulation Line Numbers */
-.code-editor-line::before {
-  content: attr(data-line);
-  display: inline-block;
-  width: 2rem;
-  margin-right: 1rem;
-  color: rgba(255, 255, 255, 0.2);
-  text-align: right;
-  user-select: none;
-}
-
-/* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
